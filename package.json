@@ -141,6 +141,20 @@
     "configuration": {
       "title": "HTMX IntelliSense",
       "properties": {
+        "htmxIntelliSense.htmxVersion": {
+          "type": "string",
+          "enum": [
+            "2",
+            "4"
+          ],
+          "enumDescriptions": [
+            "htmx 2.x attributes, events and extensions",
+            "htmx 4.x attributes (hx-action, hx-status, hx-config, :inherited modifiers...), events (htmx:before:request...) and core extensions"
+          ],
+          "default": "2",
+          "scope": "resource",
+          "description": "The htmx major version used by your project. Controls completions, hover documentation and validation."
+        },
         "htmxIntelliSense.enableValidation": {
           "type": "boolean",
           "default": true,

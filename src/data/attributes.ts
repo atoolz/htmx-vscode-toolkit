@@ -18,6 +18,12 @@ export interface HtmxAttribute {
   since?: string;
   /** Whether this attribute accepts modifiers (like hx-swap, hx-trigger) */
   hasModifiers?: boolean;
+  /** Whether the attribute is usually written without a value (e.g. hx-ignore) */
+  booleanAttribute?: boolean;
+  /** htmx 4: false when the :inherited / :append modifiers have no effect on this attribute */
+  inheritable?: boolean;
+  /** htmx 4: name of the core extension that provides this attribute */
+  extension?: string;
 }
 
 export interface HtmxAttributeValue {

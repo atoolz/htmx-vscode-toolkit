@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+### New Features
+
+- Add htmx 4 support, enabled with the new `htmxIntelliSense.htmxVersion` setting (`"2"` by default, `"4"` for htmx 4). Data sourced from [four.htmx.org](https://four.htmx.org) and the htmx 4 source
+- htmx 4 attributes: `hx-action`, `hx-method`, `hx-query`, `hx-config`, `hx-status:<code>`, `hx-ignore`, `hx-morph-skip`, `hx-morph-skip-children`, new `hx-disable` semantics, and core extension attributes (`hx-sse:connect`, `hx-sse:close`, `hx-ws:connect`, `hx-ws:send`, `hx-multipart:connect`, `hx-multipart:close`, `hx-preload`, `hx-pending`, `hx-head`, `hx-live`, `hx-targets`, `hx-ptag`, `hx-browser-indicator`, `hx-nonce`, `hx-prompt`)
+- htmx 4 `:inherited` / `:append` attribute modifiers: parsing, hover explanations and completions after `:`; names written with the `-` meta character are recognized
+- htmx 4 `hx-on::<event>` shorthand and extended `hx-on="event -> code"` form; htmx 4 core and extension event names
+- htmx 4 swap styles (`innerMorph`, `outerMorph`, `outerSync`, aliases) and camelCase swap modifiers; htmx 4 trigger modifiers (`prevent`, `stop`, `halt`, `capture`, `passive`, `root`, `rootMargin`, `threshold`)
+- htmx 4 value completions for extended selectors (`findAll`, `document`, `window`, `host`), `hx-method`, `hx-config` and `hx-status:<code>` keys
+- htmx 4 migration diagnostics: removed/renamed attributes, bare `hx-disable`, htmx 2 event names in `hx-on`, `show:<selector>:<position>` syntax, `focus-scroll`, `queue:` trigger modifier, `mode` in `hx-config`, invalid status codes, unknown or ineffective modifiers, invalid `hx-method` values
+- Hover documentation for the htmx 4 `<hx-partial>` tag
+- Diagnostics are recomputed when `htmxIntelliSense` settings change
+
+### Bug Fixes
+
+- Diagnostics no longer validate `hx-*` names inside HTML comments
+- Tag names such as `<hx-partial>` are no longer reported as unknown attributes
+
 ## 0.2.2 (2026-05-16)
 
 ### Packaging

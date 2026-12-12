@@ -20,6 +20,7 @@
     <img src="https://img.shields.io/github/license/atoolz/htmx-vscode-toolkit?style=flat-square&color=3366CC" alt="License">
   </a>
   <img src="https://img.shields.io/badge/HTMX-2.x-blue?style=flat-square&color=3366CC" alt="HTMX 2.x">
+  <img src="https://img.shields.io/badge/HTMX-4.x-blue?style=flat-square&color=3366CC" alt="HTMX 4.x">
 </p>
 
 <br>
@@ -57,6 +58,25 @@
 <p align="center">
   <img src="assets/demo-diagnostics.gif" alt="Diagnostics Demo" width="700">
 </p>
+
+### htmx 4 Support
+
+> Set `"htmxIntelliSense.htmxVersion": "4"` to switch completions, hover docs and validation to [htmx 4](https://four.htmx.org). htmx 2 remains the default.
+
+- **New attributes**: `hx-action`, `hx-method`, `hx-query`, `hx-config`, `hx-status:<code>`, `hx-ignore`, `hx-morph-skip`, `hx-morph-skip-children`, and the new meaning of `hx-disable`
+- **Explicit inheritance**: `:inherited`, `:append` and `:inherited:append` modifiers, with completions after `:` (the `-` meta character form, e.g. `hx-confirm-inherited`, is recognized too)
+- **`hx-on`**: the `hx-on::before:request` shorthand, the extended `hx-on="event -> code"` form, and the new `htmx:before:request` style event names
+- **Swaps**: `innerMorph`, `outerMorph`, `outerSync`, the `before` / `after` / `prepend` / `append` aliases, and camelCase modifiers (`focusScroll`, `scrollTarget`, `showTarget`, `swapEmpty`, ...)
+- **Core extensions**: `hx-sse:connect`, `hx-ws:connect`, `hx-ws:send`, `hx-multipart:connect`, `hx-preload`, `hx-pending`, `hx-head`, `hx-targets`, `hx-prompt`, `hx-nonce`, ... and hover docs for the `<hx-partial>` tag
+- **Migration diagnostics**: attributes removed or renamed in htmx 4 (`hx-vars`, `hx-ext`, `hx-disabled-elt`, `hx-request`, `hx-history`, ...), a bare `hx-disable` (now `hx-ignore`), htmx 2 event names in `hx-on`, the old `show:#el:top` syntax, `focus-scroll`, the removed `queue:` trigger modifier, `mode` in `hx-config`, invalid `hx-status` codes and unknown modifiers
+
+Configure it per project in `.vscode/settings.json`:
+
+```json
+{
+  "htmxIntelliSense.htmxVersion": "4"
+}
+```
 
 ### 20+ Template Languages
 
@@ -147,6 +167,7 @@ Or from the command line: `code --install-extension htmx-vscode-toolkit-<version
 
 | Setting | Default | Description |
 |---------|---------|-------------|
+| `htmxIntelliSense.htmxVersion` | `"2"` | htmx major version of your project: `"2"` or `"4"`. Can be set per workspace folder |
 | `htmxIntelliSense.enableCompletion` | `true` | Enable attribute completions |
 | `htmxIntelliSense.enableHover` | `true` | Enable hover documentation |
 | `htmxIntelliSense.enableValidation` | `true` | Enable diagnostics/validation |
