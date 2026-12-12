@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  Manual test page for htmx 4 support.
+  Set "htmxIntelliSense.htmxVersion": "4" in your settings, then open this file.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>htmx 4 test fixture</title>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@4/dist/htmx.min.js"></script>
+</head>
+<body hx-boost:inherited="true">
+
+  <!-- ✅ Valid htmx 4: no diagnostics expected below this line -->
+
+  <!-- hx-action + hx-method, explicit inheritance, status handling -->
+  <form hx-action="/contacts" hx-method="post"
+        hx-target:inherited="#results"
+        hx-vals:inherited:append='{"source": "form"}'
+        hx-status:422="target:#errors select:#errors"
+        hx-status:5xx="swap:none"
+        hx-config="timeout:5s"
+        hx-disable="find button"
+        hx-sync="this:replace">
+    <input name="name" required>
+    <button>Create</button>
+  </form>
+
+  <!-- New swap styles and camelCase modifiers -->
+  <div hx-get="/items" hx-swap="innerMorph transition:true scroll:bottom scrollTarget:window"></div>
+  <div hx-get="/items" hx-swap="outerSync ignoreTitle:true focusScroll:true swapEmpty"></div>
+  <div hx-get="/items" hx-swap="append"></div>
+
+  <!-- QUERY requests -->
+  <button hx-query="/search" hx-target="next output">Search</button>
+  <output></output>
+
+  <!-- hx-on: simple form, :: shorthand and extended form -->
+  <button hx-get="/api"
+          hx-on::before:request="showSpinner()"
+          hx-on::after:request="hideSpinner()">Load</button>
+  <dialog hx-on="click from:self, closeDialog from:body -> this.close()"></dialog>
+
+  <!-- Processing control -->
+  <div hx-ignore>htmx does not process this subtree</div>
+  <div class="chart" hx-morph-skip-children></div>
+
+  <!-- Core extensions -->
+  <div hx-sse:connect="/events" hx-sse:close="done"></div>
+  <div hx-ws:connect="/chat" hx-target="#messages" hx-swap="beforeend">
+    <form hx-ws:send><input name="message"></form>
+    <div id="messages"></div>
+  </div>
+  <button hx-get="/details" hx-preload="mouseover">Details</button>
+
+  <!-- Response partial -->
+  <hx-partial hx-target="#count" hx-swap="innerHTML">5</hx-partial>
+
+  <!-- ⚠️ Problems: each line below should show a diagnostic -->
+
+  <div hx-vars="a:1"></div>                                <!-- removed: use hx-vals js: -->
+  <div hx-ext="sse"></div>                                 <!-- removed: include the script -->
+  <button hx-disabled-elt="this"></button>                 <!-- renamed: hx-disable -->
+  <div hx-request='{"timeout": 1000}'></div>               <!-- removed: hx-config -->
+  <div hx-disable></div>                                   <!-- meaning changed: use hx-ignore -->
+  <main hx-disable:merge="find button"></main>             <!-- unknown modifier :merge -->
+  <div hx-ignore:inherited></div>                          <!-- hx-ignore is not inherited -->
+  <div hx-status:abc="swap:none"></div>                    <!-- invalid status code -->
+  <div hx-on:htmx:afterSwap="x()"></div>                   <!-- htmx 2 event: htmx:after:swap -->
+  <div hx-swap="innerHTML show:#other:top"></div>          <!-- use show:top showTarget:#other -->
+  <div hx-swap="innerHTML focus-scroll:true"></div>        <!-- renamed: focusScroll -->
+  <input hx-get="/s" hx-trigger="keyup queue:all">         <!-- queue removed: use hx-sync -->
+  <div hx-method="fetch"></div>                            <!-- invalid method -->
+  <div hx-config='{"mode": "cors"}'></div>                 <!-- mode is ignored -->
+  <div hx-actoin="/x"></div>                               <!-- typo: hx-action -->
+
+</body>
+</html>

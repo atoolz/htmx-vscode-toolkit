@@ -115,6 +115,12 @@ suite('HTMX Diagnostic Provider', () => {
         assert.strictEqual(htmxDiags.length, 0, 'Should not flag hx-history="false"');
     });
 
+    test('does NOT validate hx-* attributes inside HTML comments', async () => {
+        const diagnostics = await getDiagnostics('<!-- <div hx-gett="/api" hx-swap="bad"></div> -->\n<div hx-get="/api"></div>');
+        const htmxDiags = diagnostics.filter(d => d.source === 'htmx');
+        assert.strictEqual(htmxDiags.length, 0, 'Should ignore commented-out markup');
+    });
+
     test('deprecated diagnostics use Hint severity', async () => {
         const diagnostics = await getDiagnostics('<div hx-ws="/socket"></div>');
         const deprecated = diagnostics.filter(d => d.source === 'htmx' && d.code === 'deprecated-attribute');

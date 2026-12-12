@@ -314,10 +314,12 @@ export interface AttributeOccurrence {
  */
 export function findHtmxAttributes(document: vscode.TextDocument): AttributeOccurrence[] {
   const results: AttributeOccurrence[] = [];
-  const text = document.getText();
+  // Blank out HTML comments (keeping offsets and line breaks) so that
+  // commented-out markup and prose mentioning hx-* names is not validated.
+  const text = document.getText().replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, ' '));
 
-  // Match hx-* attributes with values
-  const attrRegex = /\b(hx-[a-zA-Z0-9_:.-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'))?/g;
+  // Match hx-* attributes with values (not tag names such as <hx-partial> / </hx-partial>)
+  const attrRegex = /(?<![</])\b(hx-[a-zA-Z0-9_:.-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'))?/g;
   let match: RegExpExecArray | null;
 
   while ((match = attrRegex.exec(text)) !== null) {
